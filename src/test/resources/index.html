@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JoMap Project Presentation</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #1e88e5;
+        --secondary: #26c6da;
+        --bg: #0f1115;
+        --card: #1b1f27;
+        --text: #ffffff;
+        --muted: #9aa0aa;
+      }
+      /* Hide notch on hover */
+      .phone-frame:hover::before {
+        display: none;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-tap-highlight-color: transparent; /* Removes blue highlight on tap */
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        /* Subtle Tech Grid Background */
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        overflow: hidden; /* Desktop default */
+      }
+
+      /* Layout */
+      .container {
+        display: flex;
+        height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 280px;
+        background: linear-gradient(160deg, #16181d, #0b0c0f);
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 100;
+        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+        flex-shrink: 0;
+      }
+
+      .logo {
+        text-align: center;
+      }
+
+      .logo img {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: #151921;
+        padding: 10px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+      }
+
+      .logo img:hover {
+        transform: scale(1.05);
+        border-color: var(--secondary);
+      }
+
+      .nav button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        padding: 12px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: 0.2s;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: left;
+        width: 100%;
+      }
+
+      .nav button:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        padding-left: 20px;
+      }
+
+      .nav button.active {
+        color: var(--secondary);
+        border-left: 3px solid var(--secondary);
+        background: linear-gradient(
+          90deg,
+          rgba(30, 136, 229, 0.15),
+          transparent
+        );
+      }
+
+      /* Slides */
+      .slides {
+        flex: 1;
+        padding: 40px 60px;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        position: relative;
+      }
+
+      .slide {
+        display: none;
+        animation: fadeUp 0.6s ease;
+        max-width: 1200px;
+        margin: auto;
+        padding-bottom: 80px;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #fff, #aaa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+      }
+
+      h2 {
+        color: var(--secondary);
+        font-weight: 400;
+        letter-spacing: 1px;
+        margin-top: 0;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        font-size: 24px;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 800px;
+      }
+
+      /* =========================================
+         RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+         ========================================= */
+      @media (max-width: 900px) {
+        body {
+          overflow: auto; /* Let body scroll on mobile */
+        }
+
+        .container {
+          flex-direction: column;
+          height: auto;
+          min-height: 100vh;
+        }
+
+        /* Top Bar Navigation (App Like) */
+        .sidebar {
+          width: 100%;
+          height: auto;
+          padding: 10px 15px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          position: sticky;
+          top: 0;
+          background: rgba(15, 17, 21, 0.95);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          border-right: none;
+          gap: 10px;
+        }
+
+        .logo img {
+          width: 40px;
+          height: 40px;
+          padding: 2px;
+          border-width: 1px;
+        }
+
+        /* Horizontal Scrollable Nav */
+        .nav {
+          display: flex;
+          flex-direction: row;
+          overflow-x: auto;
+          gap: 10px;
+          padding-bottom: 0;
+          margin-left: 0;
+          flex: 1;
+          /* Hide scrollbar visually but keep functionality */
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav button {
+          width: auto;
+          white-space: nowrap;
+          padding: 8px 12px;
+          font-size: 13px;
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 20px;
+          border-left: none; /* Remove desktop border style */
+        }
+
+        .nav button.active {
+          background: var(--secondary);
+          color: #000;
+          border-left: none;
+        }
+
+        .nav button:hover {
+          padding-left: 12px; /* Disable slide effect */
+        }
+
+        /* Adjust Slides Container */
+        .slides {
+          padding: 20px;
+          overflow: visible;
+          height: auto;
+        }
+
+        .slide {
+          padding-bottom: 40px;
+          min-height: auto !important;
+        }
+
+        /* Typography Scaling */
+        h1 {
+          font-size: 32px !important;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        p {
+          font-size: 16px;
+        }
+
+        /* Grid to Single Column */
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        /* Diagram Images */
+        .diagram-row img {
+          height: auto;
+          max-height: 250px;
+        }
+
+        /* Fix Center Alignment container for Cover Slide */
+        .slide > div[style] {
+          min-height: 60vh !important;
+          padding-top: 20px;
+        }
+      }
+
+      /* Specific Mobile Adjustments */
+      @media (max-width: 600px) {
+        .sidebar {
+          flex-wrap: wrap;
+        }
+        .logo {
+          order: 1;
+        }
+        .nav {
+          order: 2;
+          width: 100%;
+          margin-top: 5px;
+        }
+      }
+
+      /* Cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .card {
+        background: rgba(27, 31, 39, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+      }
+
+      .card i {
+        font-size: 32px;
+        color: var(--secondary);
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .card h3 {
+        margin: 10px 0;
+        color: white;
+      }
+
+      /* ====== CREATIVE 3D APP SHOWCASE ====== */
+      .app-showcase {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 60px;
+        flex-wrap: wrap;
+      }
+
+      .phone-wrap {
+        text-align: center;
+        transform: perspective(1000px) rotateY(-15deg);
+        transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
+      }
+
+      .phone-wrap:hover {
+        transform: perspective(1000px) rotateY(0deg) scale(1.05);
+        z-index: 10;
+      }
+
+      /* Disable 3D tilt on mobile for better scrolling */
+      @media (max-width: 768px) {
+        .phone-wrap {
+          transform: none;
+          margin-right: 20px;
+        }
+        .phone-wrap:hover {
+          transform: scale(1.02);
+        }
+      }
+
+      .phone-frame {
+        width: 260px;
+        height: 520px;
+        background: #000;
+        border-radius: 36px;
+        border: 6px solid #333;
+        overflow: hidden;
+        box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.7);
+        position: relative;
+      }
+
+      /* Responsive Phone Size */
+      @media (max-width: 600px) {
+        .phone-frame {
+          width: 220px;
+          height: 440px;
+          border-width: 4px;
+        }
+      }
+
+      .phone-frame::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 25px;
+        background: #000;
+        border-radius: 20px;
+        z-index: 5;
+      }
+
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-screen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .phone-label {
+        margin-top: 20px;
+        color: var(--secondary);
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 1px;
+      }
+
+      /* ====== DIAGRAMS ====== */
+      .diagram-row {
+        margin-top: 40px;
+        background: #0b0c0f;
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(30, 136, 229, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (max-width: 600px) {
+        .diagram-row {
+          padding: 15px;
+        }
+      }
+
+      .diagram-row::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: var(--secondary);
+      }
+
+      .diagram-row h3 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap; /* Wrap text on mobile */
+      }
+
+      .diagram-row img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+        background: #000;
+        border-radius: 12px;
+        border: 1px solid #222;
+      }
+
+      /* ====== TEAM SECTION ====== */
+      .team-section {
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+      }
+      .team-group-title {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--muted);
+        margin-bottom: 15px;
+        text-align: center;
+      }
+      .avatars {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap; /* Wrap avatars on mobile */
+      }
+
+      .member-card {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+      .member-photo {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        filter: grayscale(100%);
+        transition: 0.4s;
+      }
+      .member-info {
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        background: var(--primary);
+        padding: 6px 12px;
+        border-radius: 20px;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 0;
+        transition: 0.3s;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Mobile: No Grayscale */
+      @media (max-width: 600px) {
+        .member-photo {
+          filter: grayscale(0%);
+        }
+        .member-card {
+          width: 80px;
+          height: 80px;
+        }
+      }
+
+      .member-card:hover {
+        transform: scale(1.15);
+        z-index: 5;
+      }
+      .member-card:hover .member-photo {
+        border-color: var(--secondary);
+        filter: grayscale(0%);
+      }
+      .member-card:hover .member-info {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ====== DASHBOARD GALLERY ====== */
+      .dashboard-gallery {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .dash-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #000;
+        height: 280px;
+        width: 100%;
+        max-width: 500px;
+      }
+      .dash-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: 0.4s;
+      }
+      .dash-item:hover img {
+        transform: scale(1.02);
+      }
+      .dash-item .caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 10px;
+        text-align: center;
+        color: var(--secondary);
+        opacity: 0;
+        transition: 0.3s;
+      }
+      .dash-item:hover .caption {
+        opacity: 1;
+      }
+
+      .footer {
+        margin-top: 60px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .conclusion-logo {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        border-radius: 50%;
+        border: 4px solid var(--secondary);
+        padding: 15px;
+        margin-bottom: 30px;
+        margin-top: 50px;
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2),
+          0 8px 30px rgba(0, 0, 0, 0.15), 0 0 40px rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        animation: floatLogo 2s ease-in-out infinite alternate;
+        transition: box-shadow 0.3s ease;
+      }
+
+      @media (max-width: 600px) {
+        .conclusion-logo {
+          width: 140px;
+          height: 140px;
+        }
+      }
+
+      @keyframes floatLogo {
+        0% {
+          transform: translateY(0px);
+        }
+        100% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* Horizontal Scroll for Phones on Mobile */
+      .carousel {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        padding: 40px 20px;
+        scroll-snap-type: x mandatory;
+        width: 100%;
+      }
+
+      .carousel::-webkit-scrollbar {
+        height: 6px;
+      }
+      .carousel::-webkit-scrollbar-thumb {
+        background: var(--secondary);
+        border-radius: 4px;
+      }
+
+      .phone-wrap {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+      }
+
+      /* ==================================================
+          REDESIGNED "CONNECT CARD" - MOBILE RESPONSIVE
+       ================================================== */
+      .thank-you-attendance {
+        margin-top: 60px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+        position: relative;
+        z-index: 100;
+        padding-bottom: 150px; /* Space for hologram on mobile */
+      }
+
+      .thank-you-attendance.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .connect-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 25px 35px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s ease;
+        max-width: 650px;
+        position: relative;
+        width: 100%;
+      }
+
+      .connect-card:hover {
+        border-color: var(--secondary);
+        box-shadow: 0 0 30px rgba(38, 198, 218, 0.1),
+          0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .connect-text {
+        text-align: left;
+        flex: 1;
+      }
+
+      .connect-text h3 {
+        margin: 0;
+        font-size: 20px;
+        color: #fff;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .connect-text h3 i {
+        color: var(--primary);
+        font-size: 18px;
+      }
+
+      .connect-text p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin-bottom: 15px;
+      }
+
+      .scan-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--secondary);
+        background: rgba(38, 198, 218, 0.05);
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(38, 198, 218, 0.3);
+        transition: 0.3s;
+      }
+
+      .connect-card:hover .scan-hint,
+      .connect-card.mobile-active .scan-hint {
+        background: var(--secondary);
+        color: #000;
+        box-shadow: 0 0 15px rgba(38, 198, 218, 0.4);
+      }
+
+      /* === TRIGGER ZONE === */
+      .qr-trigger-zone {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      /* The Logo Ring */
+      .pulse-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        animation: spinSlow 10s linear infinite;
+        transition: 0.3s;
+      }
+
+      .connect-card:hover .pulse-ring,
+      .connect-card.mobile-active .pulse-ring {
+        border-color: var(--secondary);
+        box-shadow: 0 0 20px rgba(38, 198, 218, 0.2);
+        animation-duration: 4s;
+      }
+
+      /* The Logo Itself */
+      .trigger-logo {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background: #000;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        padding: 2px;
+      }
+
+      .connect-card:hover .trigger-logo,
+      .connect-card.mobile-active .trigger-logo {
+        transform: scale(0.9) rotate(360deg);
+        border-color: var(--secondary);
+      }
+
+      /* === THE HOLOGRAM PROJECTION === */
+      .qr-hologram {
+        position: absolute;
+        bottom: 110%; /* Desktop: Above */
+        left: 50%;
+        transform: translateX(-50%) translateY(20px) scale(0.8);
+        width: 220px;
+        background: rgba(10, 10, 15, 0.95);
+        border: 1px solid var(--secondary);
+        border-radius: 16px;
+        padding: 15px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 0 30px rgba(38, 198, 218, 0.3),
+          inset 0 0 20px rgba(38, 198, 218, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+        z-index: 200;
+      }
+
+      .qr-hologram::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 8px 8px 0;
+        border-style: solid;
+        border-color: var(--secondary) transparent transparent transparent;
+      }
+
+      /* Activation Logic */
+      .connect-card:hover .qr-hologram,
+      .connect-card.mobile-active .qr-hologram {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .qr-hologram img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background: #fff;
+        padding: 5px;
+      }
+
+      .hologram-text {
+        margin-top: 10px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-shadow: 0 0 10px var(--secondary);
+      }
+
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* === MOBILE ADJUSTMENTS FOR CARD === */
+      @media (max-width: 650px) {
+        .thank-you-attendance {
+          padding-bottom: 0;
+        }
+        .connect-card {
+          flex-direction: column;
+          text-align: center;
+          padding: 30px 20px;
+          gap: 20px;
+        }
+        .connect-text {
+          text-align: center;
+        }
+        .connect-text h3 {
+          justify-content: center;
+        }
+
+        /* On mobile, project DOWNWARDS (so it doesn't get cut off by nav) */
+        .qr-hologram {
+          bottom: unset;
+          top: 110%;
+          transform: translateX(-50%) translateY(-20px) scale(0.8);
+        }
+
+        /* Flip the arrow for mobile */
+        .qr-hologram::after {
+          bottom: unset;
+          top: -8px;
+          border-width: 0 8px 8px;
+          border-color: transparent transparent var(--secondary) transparent;
+        }
+
+        .connect-card.mobile-active .qr-hologram {
+          transform: translateX(-50%) translateY(10px) scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="./OurLogo.png" alt="JoMap Logo" />
+        </div>
+
+        <div class="nav">
+          <button class="active" onclick="showSlide(0)">
+            <i class="fa fa-home"></i> Cover
+          </button>
+          <button onclick="showSlide(1)">
+            <i class="fa fa-lightbulb"></i> Overview
+          </button>
+          <button onclick="showSlide(2)">
+            <i class="fa fa-triangle-exclamation"></i> Problem
+          </button>
+          <button onclick="showSlide(3)">
+            <i class="fa fa-map"></i> Solution
+          </button>
+
+          <button onclick="showSlide(4)">
+            <i class="fa fa-mobile"></i> Diagrams
+          </button>
+          <button onclick="showSlide(5)">
+            <i class="fa fa-gauge"></i> App Screens
+          </button>
+          <button onclick="showSlide(6)">
+            <i class="fa fa-diagram-project"></i> Dashboard
+          </button>
+          <button onclick="showSlide(7)">
+            <i class="fa fa-rocket"></i> Future
+          </button>
+          <button onclick="showSlide(8)">
+            <i class="fa fa-check"></i> Conclusion
+          </button>
+        </div>
+      </aside>
+
+      <main class="slides">
+        <section class="slide active">
+          <div
+            style="
+              text-align: center;
+              min-height: 80vh;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+            "
+          >
+            <h1 style="font-size: 72px">JoMap</h1>
+            <h2>Smart Location-Based Community Platform</h2>
+
+            <div class="team-section">
+              <div>
+                <div class="team-group-title">Supervised By</div>
+                <div class="avatars">
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Dr.jpg"
+                      class="member-photo"
+                      alt="Dr. Zarour"
+                    />
+                    <div class="member-info">Dr. Mohammed Zarour</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="team-group-title">Done By</div>
+                <div class="avatars">
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Me.JPEG"
+                      class="member-photo"
+                      alt="Ghaleb"
+                    />
+                    <div class="member-info">Ghaleb Shhab</div>
+                  </div>
+
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Eyad.jpg"
+                      class="member-photo"
+                      alt="Eyad"
+                    />
+                    <div class="member-info">Eyad Abu Fares</div>
+                  </div>
+
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Zoz.jpg"
+                      class="member-photo"
+                      alt="Zyad"
+                    />
+                    <div class="member-info">Zyad Qafisheh</div>
+                  </div>
+
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Abd.jpg"
+                      class="member-photo"
+                      alt="Abdelqader"
+                    />
+                    <div class="member-info">Abdelqader Froukh</div>
+                  </div>
+
+                  <div class="member-card">
+                    <img
+                      src="./Pictures/Mous.jpg"
+                      class="member-photo"
+                      alt="Mousaab"
+                    />
+                    <div class="member-info">Mousaab Makahleh</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="thank-you-attendance">
+              <div class="connect-card" id="qrCard">
+                <div class="connect-text">
+                  <h3>
+                    <i class="fa fa-handshake"></i> Thank You for Attending
+                  </h3>
+                  <p>
+                    We sincerely appreciate your time and valuable feedback
+                    today.
+                  </p>
+                  <span class="scan-hint" id="scanText">
+                    <i class="fa fa-wifi"></i>
+                    <span class="desktop-text">Hover Logo to Connect</span>
+                    <span class="mobile-text" style="display: none"
+                      >Tap Logo to Connect</span
+                    >
+                  </span>
+                </div>
+
+                <div class="qr-trigger-zone" onclick="toggleHologram()">
+                  <div class="pulse-ring"></div>
+                  <img
+                    src="./OurLogo.png"
+                    class="trigger-logo"
+                    alt="JoMap Logo"
+                  />
+
+                  <div class="qr-hologram">
+                    <img src="./Pictures/Qr-withLogo.png" alt="Scan QR" />
+                    <div class="hologram-text">Scan Now</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <h1>Project Overview</h1>
+          <h2>What is JO MAP?</h2>
+
+          <p>
+            JO MAP is a smart location and activity-based community platform
+            designed for users across Jordan. It enables users to discover
+            places, join activities, and interact within a digital community
+            through an interactive map-based experience.
+          </p>
+
+          <h2>Project Motivation</h2>
+          <p>
+            People in Jordan face difficulties finding reliable and organized
+            information about locations and activities. Existing platforms are
+            fragmented, focusing only on maps or events without supporting
+            meaningful community interaction.
+          </p>
+
+          <p>
+            JO MAP was created to provide one unified platform that combines
+            location discovery, activity participation, and social interaction.
+          </p>
+
+          <h2>Problem Statement</h2>
+          <p>
+            There is no unified digital platform in Jordan that integrates
+            locations, activities, and community interaction while providing
+            accurate and up-to-date information and allowing businesses to
+            manage their digital presence effectively.
+          </p>
+
+          <p>
+            This results in low user engagement, limited awareness of
+            activities, and a scattered user experience.
+          </p>
+
+          <h2>Project Aim</h2>
+          <p>
+            The aim of JO MAP is to design a comprehensive digital platform that
+            enables users to discover locations, participate in activities, and
+            engage socially within a single environment tailored to the
+            Jordanian context.
+          </p>
+
+          <h2>Project Objectives</h2>
+
+          <div class="grid">
+            <div class="card">
+              <i class="fa fa-users-gear"></i>
+              <h3>Requirements Analysis</h3>
+              <p>
+                Analyze the requirements of users, business owners, and
+                administrators to ensure an effective and inclusive system
+                design.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-map-location-dot"></i>
+              <h3>Interactive Map System</h3>
+              <p>
+                Design an interactive map-based platform to support location
+                discovery and activity participation.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-star"></i>
+              <h3>Community Engagement</h3>
+              <p>
+                Support ratings, comments, and community posts to enhance user
+                interaction and trust.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-store"></i>
+              <h3>Business Management</h3>
+              <p>
+                Enable business owners to manage their locations, activities,
+                and digital presence efficiently.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-shield-halved"></i>
+              <h3>Moderation & Reporting</h3>
+              <p>
+                Implement moderation and reporting mechanisms to maintain
+                content quality and platform safety.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-language"></i>
+              <h3>Scalability & Localization</h3>
+              <p>
+                Support Arabic and English interfaces and propose a scalable
+                system architecture for future growth.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <h1>Problem Statement</h1>
+          <h2>Why JoMap is Needed</h2>
+
+          <div
+            class="grid"
+            style="grid-template-columns: 1fr; max-width: 800px"
+          >
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">Unverified Locations</h3>
+              <p>
+                Many platforms allow users to post locations without validation,
+                resulting in fake or misleading information.
+              </p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">Poor Local Discovery</h3>
+              <p>
+                Users struggle to find nearby events or activities happening
+                right now.
+              </p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">Lack of Moderation</h3>
+              <p>
+                Existing systems lack proper reporting and administrative
+                control.
+              </p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">No Direct Chat</h3>
+              <p>
+                Users cannot communicate directly with others, limiting
+                engagement and community building.
+              </p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">Missed Events</h3>
+              <p>
+                Users often miss important or nearby events due to poor
+                notifications and event visibility.
+              </p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #ef5350">
+              <h3 style="color: #ef5350">Fragmented Experience</h3>
+              <p>
+                Users have to switch between multiple apps for maps, social
+                interaction, and event updates.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="slide">
+          <h1>JoMap Solution</h1>
+          <h2>How We Solve the Problems</h2>
+
+          <div class="grid">
+            <div class="card">
+              <i class="fa fa-map"></i>
+              <h3>Verified Locations</h3>
+              <p>
+                Locations and events are reviewed and moderated before becoming
+                public, ensuring users access only trustworthy information.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-shield"></i>
+              <h3>Admin Moderation</h3>
+              <p>
+                Admin dashboard allows monitoring users, posts, events, and
+                reports, keeping the community safe and reliable.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-flag"></i>
+              <h3>Reporting System</h3>
+              <p>
+                Users can report fake or inappropriate content directly from the
+                app, helping maintain content quality.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-comments"></i>
+              <h3>Direct Chat</h3>
+              <p>
+                Users can communicate with each other privately or in groups,
+                enabling better community interaction.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-bell"></i>
+              <h3>Event Notifications</h3>
+              <p>
+                Receive timely alerts about nearby and upcoming events based on
+                interests and location.
+              </p>
+            </div>
+
+            <div class="card">
+              <i class="fa fa-layer-group"></i>
+              <h3>All-in-One Experience</h3>
+              <p>
+                JoMap combines maps, community posts, chats, and events into a
+                seamless platform—no need to switch between apps.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="slide">
+          <h1>Technical Diagrams</h1>
+          <h2>System Design</h2>
+
+          <div class="diagram-row">
+            <h3><i class="fa fa-users"></i> Use Case Diagram</h3>
+            <a href="./Pictures/Use Case Diagram.png" target="_blank">
+              <img src="./Pictures/Use Case Diagram.png" />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3><i class="fa fa-cubes"></i> Component Diagram</h3>
+            <p>
+              This diagram shows the internal structure of the JoMap system and
+              how software components interact with each other.
+            </p>
+            <a
+              href="./Pictures/Logical View (Component Diagram).png"
+              target="_blank"
+            >
+              <img
+                src="./Pictures/Logical View (Component Diagram).png"
+                alt="Component Diagram"
+              />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3><i class="fa fa-server"></i> Physical (Deployment) Diagram</h3>
+            <p>
+              This diagram represents how JoMap is deployed across devices,
+              servers, databases, and external services.
+            </p>
+            <a
+              href="./Pictures/Physical View (Deployment Diagram).png"
+              target="_blank"
+            >
+              <img
+                src="./Pictures/Physical View (Deployment Diagram).png"
+                alt="Deployment Diagram"
+              />
+            </a>
+          </div>
+          <div class="diagram-row">
+            <h3><i class="fa fa-server"></i> Process Diagram</h3>
+            <p>This diagram represents high level process of our system .</p>
+            <a href="./Process for (User) (2).png" target="_blank">
+              <img src="./Process for (User) (2).png" alt="Process Diagram" />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3>
+              <i class="fa fa-arrows-left-right"></i> Sequence Diagram – Create
+              Location
+            </h3>
+            <a href="./Pictures/2. Create Location List.png" target="_blank">
+              <img src="./Pictures/2. Create Location List.png" />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3>
+              <i class="fa fa-arrows-left-right"></i> Sequence Diagram –
+              Activity Registration
+            </h3>
+            <a
+              href="./Pictures/5. Registration for Activity.png"
+              target="_blank"
+            >
+              <img src="./Pictures/5. Registration for Activity.png" />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3>
+              <i class="fa fa-diagram-project"></i> Location State Diagram
+            </h3>
+            <a
+              href="./Pictures/1. Location Listing Lifecycle.png"
+              target="_blank"
+            >
+              <img src="./Pictures/1. Location Listing Lifecycle.png" />
+            </a>
+          </div>
+
+          <div class="diagram-row">
+            <h3>
+              <i class="fa fa-diagram-project"></i> Activity Lifcycle Diagram
+            </h3>
+            <a href="./Pictures/4. Activity Lifecycle.png" target="_blank">
+              <img src="./Pictures/4. Activity Lifecycle.png" />
+            </a>
+          </div>
+        </section>
+
+        <section class="slide">
+          <h1>Mobile Application</h1>
+          <h2>User Experience</h2>
+
+          <p>
+            The JoMap mobile app is designed to be intuitive, fast, and visually
+            centered around map interaction.
+          </p>
+
+          <div class="carousel">
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/1. Onboarding & Authentication/1. Splash Screen.jpg"
+                    alt=" Splash Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Splash Screen</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/1. Onboarding & Authentication/2. LoginScreen.jpg"
+                    alt="Login Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Login</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/2. Community Module/1. Home.jpg"
+                    alt="Home Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Home</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/2. Community Module/3. Post 2.jpg"
+                    alt="Post Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Post Page</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/2. Community Module/5. Create Post.jpg"
+                    alt="Create Post Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Create Post Page</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/5. Business Owner Flow/5. Activity Profile 1.jpg"
+                    alt="Activity Profile Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Activity Profile</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/6. Profile/2. User Profile.jpg"
+                    alt="User Profile"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">User Profile</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/4. Locations Module/1. Map Screen.jpg"
+                    alt="Map Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Map</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/4. Locations Module/2. Governorate Screen 1.jpg"
+                    alt="Governorate Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Governorate</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/4. Locations Module/7. Location Profile 1.jpg"
+                    alt="Location Profile"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Location Profile</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/4. Locations Module/5. Search Screen 1.jpg"
+                    alt="Search Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Search</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/3. Chat Module/Chat Screen.jpg"
+                    alt="Chat Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Chat</div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/6. Profile/1. My Profile.jpg"
+                    alt="My Profile Screen"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">My Profile</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/4. Locations Module/9. Create Location List.jpg"
+                    alt="Location List"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Location List</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/5. Business Owner Flow/1. My Location - نظرة عامة.jpg"
+                    alt="Business Overview"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Business Overview</div>
+            </div>
+
+            <div class="phone-wrap">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img
+                    src="./9. Prototype/5. Business Owner Flow/4. My Location - التقييمات.jpg"
+                    alt="Business Reviews"
+                  />
+                </div>
+              </div>
+              <div class="phone-label">Business Reviews</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <h1>Admin Dashboard</h1>
+          <h2>Control & Analytics</h2>
+
+          <p>
+            The admin dashboard provides full control over users, events,
+            reports, and system analytics in real time.
+          </p>
+          <div class="dashboard-gallery">
+            <div class="dash-item">
+              <a href="./Pictures/Dashboard-1.png" target="_blank">
+                <img src="./Pictures/Dashboard-2.png" />
+              </a>
+              <div class="caption">Real-Time Analytics</div>
+            </div>
+            <div class="dash-item">
+              <a href="./Pictures/Users.png" target="_blank">
+                <img src="./Pictures/Users.png" alt="Users" />
+              </a>
+              <div class="caption">User Management</div>
+            </div>
+            <div class="dash-item">
+              <a href="./Pictures/Events.png" target="_blank">
+                <img src="./Pictures/Events.png" alt="Events" />
+              </a>
+              <div class="caption">Event Control</div>
+            </div>
+            <div class="dash-item">
+              <a href="./Pictures/Reports.png" target="_blank">
+                <img src="./Pictures/Reports.png" alt="Reports" />
+              </a>
+              <div class="caption">Reports System</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <h1>Future Enhancements</h1>
+          <h2>What’s Next</h2>
+
+          <p
+            style="
+              max-width: 800px;
+              margin-top: 10px;
+              color: var(--muted);
+              font-size: 18px;
+            "
+          >
+            JoMap is evolving to provide smarter, safer, and more engaging
+            experiences for users. Upcoming features focus on AI,
+            personalization, and interactive community insights.
+          </p>
+
+          <div class="grid" style="margin-top: 40px">
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-robot"></i>
+              <h3>AI Moderation</h3>
+              <p>
+                Automatic detection of fake or harmful content for safer
+                communities.
+              </p>
+              <span class="card-tag">Security</span>
+            </div>
+
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-wand-magic-sparkles"></i>
+              <h3>Smart Recommendations</h3>
+              <p>
+                Personalized events and content based on your interests and
+                behavior.
+              </p>
+              <span class="card-tag">Personalization</span>
+            </div>
+
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-chart-pie"></i>
+              <h3>Heatmaps</h3>
+              <p>
+                Visual insights highlighting popular locations and activity
+                hotspots.
+              </p>
+              <span class="card-tag">Analytics</span>
+            </div>
+
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-comments"></i>
+              <h3>Enhanced Chat Features</h3>
+              <p>
+                Real-time group chats, location-based discussion channels, and
+                direct messaging.
+              </p>
+              <span class="card-tag">Community</span>
+            </div>
+
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-calendar-days"></i>
+              <h3>Event Automation</h3>
+              <p>
+                Automatic event suggestions, reminders, and RSVP tracking for
+                users.
+              </p>
+              <span class="card-tag">Productivity</span>
+            </div>
+
+            <div class="card" style="position: relative; overflow: hidden">
+              <i class="fa fa-globe"></i>
+              <h3>Global Expansion</h3>
+              <p>
+                Enable multiple cities, languages, and cultural event
+                integration.
+              </p>
+              <span class="card-tag">Growth</span>
+            </div>
+          </div>
+
+          <style>
+            /* Card tags */
+            .card-tag {
+              position: absolute;
+              top: 12px;
+              right: 12px;
+              background: var(--secondary);
+              color: white;
+              font-size: 12px;
+              font-weight: 600;
+              padding: 4px 8px;
+              border-radius: 12px;
+              opacity: 0.9;
+              transition: transform 0.3s, opacity 0.3s;
+            }
+
+            /* Card hover effect */
+            .card:hover {
+              transform: translateY(-8px) scale(1.03);
+              box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            }
+
+            .card:hover .card-tag {
+              transform: translateY(-5px);
+              opacity: 1;
+            }
+
+            /* Fade-in animation for cards */
+            .card {
+              animation: fadeUp 0.6s ease forwards;
+            }
+
+            .card:nth-child(1) {
+              animation-delay: 0.1s;
+            }
+            .card:nth-child(2) {
+              animation-delay: 0.2s;
+            }
+            .card:nth-child(3) {
+              animation-delay: 0.3s;
+            }
+            .card:nth-child(4) {
+              animation-delay: 0.4s;
+            }
+            .card:nth-child(5) {
+              animation-delay: 0.5s;
+            }
+            .card:nth-child(6) {
+              animation-delay: 0.6s;
+            }
+          </style>
+        </section>
+
+        <section class="slide">
+          <div
+            style="
+              height: 70vh;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+            "
+          >
+            <img src="./OurLogo.png" alt="JoMap Logo" class="conclusion-logo" />
+            <h1>Thank You</h1>
+            <p style="font-size: 24px">JoMap is ready to scale.</p>
+            <h2 style="margin-top: 40px">Questions?</h2>
+            <div class="footer">
+              <span>© 2025 JoMap | Graduation Defense</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const buttons = document.querySelectorAll(".nav button");
+
+      function showSlide(i) {
+        slides.forEach((s) => s.classList.remove("active"));
+        buttons.forEach((b) => b.classList.remove("active"));
+
+        slides[i].classList.add("active");
+        buttons[i].classList.add("active");
+
+        // Reset scroll to top
+        document.querySelector(".slides").scrollTop = 0;
+      }
+
+      // Keyboard Support
+      document.addEventListener("keydown", (e) => {
+        let active = [...slides].findIndex((s) =>
+          s.classList.contains("active")
+        );
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          if (active < slides.length - 1) showSlide(active + 1);
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          if (active > 0) showSlide(active - 1);
+        }
+      });
+      const thankYou = document.querySelector(".thank-you-attendance");
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            thankYou.classList.add("show");
+          }
+        },
+        { threshold: 0.3 }
+      );
+
+      observer.observe(thankYou);
+
+      // ===== MOBILE DETECTION FOR QR INTERACTION =====
+
+      // Check if user is on mobile/tablet to change "Hover" text to "Tap"
+      if (window.innerWidth <= 900 || "ontouchstart" in window) {
+        const dtText = document.querySelector(".desktop-text");
+        const mobText = document.querySelector(".mobile-text");
+        if (dtText) dtText.style.display = "none";
+        if (mobText) mobText.style.display = "inline";
+      }
+
+      function toggleHologram() {
+        const card = document.getElementById("qrCard");
+        // Only enable toggle on smaller screens where hover doesn't work
+        if (window.innerWidth <= 900) {
+          card.classList.toggle("mobile-active");
+        }
+      }
+    </script>
+  </body>
+</html>
