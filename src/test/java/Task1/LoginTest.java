@@ -64,19 +64,19 @@ public class LoginTest {
 		 
 		  
 		 Assert.assertEquals(Facility, driver.findElement(By.id("facility")).getText(),
-			        "❌ Facility  is NOT reflected correctly");
+			        " Facility  is NOT reflected correctly");
 		 
 		  Assert.assertEquals(ApplyForHos, driver.findElement(By.id("hospital_readmission")).getText(),
-			        "❌ Apply For Hospital  is NOT reflected correctly");
+			        " Apply For Hospital  is NOT reflected correctly");
 		  
 		  Assert.assertEquals(HealthProg, driver.findElement(By.id("program")).getText(),
-			        "❌ Health Program  is NOT reflected correctly");
+			        " Health Program  is NOT reflected correctly");
 		  
 		  Assert.assertEquals(VisitDate, driver.findElement(By.id("visit_date")).getText(),
-			        "❌ Visit Date  is NOT reflected correctly");
+			        " Visit Date  is NOT reflected correctly");
 		  
 		  Assert.assertEquals(Comment, driver.findElement(By.id("comment")).getText(),
-			        "❌ Comment  is NOT reflected correctly");
+			        " Comment  is NOT reflected correctly");
 
 
 		  
