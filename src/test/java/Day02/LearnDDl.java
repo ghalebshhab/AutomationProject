@@ -12,9 +12,21 @@ public class LearnDDl {
 	  driver.manage().window().maximize();
 //		driver.get("https://katalon-demo-cura.herokuapp.com");
 		  driver.navigate().to("https://www.hyrtutorials.com/p/html-dropdown-elements-practice.html");
-	WebElement dropdown = driver.findElement(By.id("course"));
-	Select select = new Select(dropdown);
-	select.selectByIndex(2);
+		  
+		  //Single DDL Selection
+//	WebElement dropdown = driver.findElement(By.id("course"));
+//	Select select = new Select(dropdown);
+//	select.deselectByValue("Eclipse");
+//  select.selectByIndex(1);
+//  select.selectByIndex(0);
+//	select.selectByContainsVisibleText("Java");
+		  
+		  //MultiDDL Selection
+	WebElement dropdownMulti = driver.findElement(By.id("ide"));
+	Select Multiselect = new Select(dropdownMulti);
+	Multiselect.selectByIndex(2);
+	Multiselect.selectByIndex(3);
+	
 	
 	 
 
